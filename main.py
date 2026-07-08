@@ -45,7 +45,7 @@ from discord.ext import commands, tasks
 # ╚══════════════════════════════════════════════════════════════════════════════╝
 
 TOKEN    = os.getenv("TOKEN", "")
-OWNER_ID = 1498384419805986886  # Discord User ID của chủ bot
+OWNER_ID = 1512303397120901191  # Discord User ID của chủ bot
 PREFIX   = "!"
 
 
