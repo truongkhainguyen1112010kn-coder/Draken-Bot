@@ -45,7 +45,7 @@ from discord.ext import commands, tasks
 # ╚══════════════════════════════════════════════════════════════════════════════╝
 
 TOKEN    = os.getenv("TOKEN", "")
-OWNER_ID = 1498384419805986886
+OWNER_ID = 1498384419805986886  # Discord User ID của chủ bot
 PREFIX   = "!"
 
 
@@ -95,7 +95,7 @@ def _button(label: str, custom_id: str, style: int = 2) -> dict:
 def _action_row(*buttons) -> dict:
     return {"type": 1, "components": list(buttons)}
 
-def _container(*components, accent_color: int = 0xFFFFFF) -> dict:
+def _container(*components, accent_color: int = 0x3498DB) -> dict:
     return {"type": 17, "accent_color": accent_color, "components": list(components)}
 
 def _section(text_content: str, thumbnail_url: str) -> dict:
@@ -762,6 +762,7 @@ async def payment_setup(
     amount="Amount In VND (E.g. 50000)",
     user="Who Is Paying (Optional, Defaults To You)",
 )
+@is_owner()
 async def payment_create(
     interaction: discord.Interaction,
     amount:      int,
@@ -837,6 +838,7 @@ async def payment_create(
 
 @payment_grp.command(name="check", description="Manually Check A Payment Status By Reference Code")
 @app_commands.describe(ref="Payment Reference Code (E.g. PAYAB1234)")
+@is_owner()
 async def payment_check(interaction: discord.Interaction, ref: str):
     await interaction.response.defer(ephemeral=True)
     d = _gdata(interaction.guild_id)
@@ -1148,6 +1150,8 @@ async def cmd_sync(ctx: commands.Context):
 # ╚══════════════════════════════════════════════════════════════════════════════╝
 
 @bot.tree.command(name="ping", description="Check Bot Latency")
+@app_commands.default_permissions()
+@is_owner()
 async def slash_ping(interaction: discord.Interaction):
     await interaction.response.defer(ephemeral=False)
     latency_ms = round(bot.latency * 1000)
